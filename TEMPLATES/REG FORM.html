@@ -1,0 +1,97 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: pink;
+        }
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            background: skyblue;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: darkgreen;
+        }
+        #message {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Event Registration</h2>
+        <form id="registrationForm">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+            <label for="event">Select Event:</label>
+            <select id="event" name="event" required>
+                <option value="" disabled selected>-- Choose an Event --</option>
+                <option value="Tech Workshop">Tech Workshop</option>
+                <option value="Coding Hackathon">Coding Hackathon</option>
+                <option value="Design Seminar">Design Seminar</option>
+            </select>
+
+            <button type="submit">Register</button>
+        </form>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevents the page from refreshing
+
+            const name = document.getElementById("name").value;
+            const selectedEvent = document.getElementById("event").value;
+            const messageEl = document.getElementById("message");
+
+            // Display confirmation message
+            messageEl.textContent = `Thank you, ${name}! You are registered for the ${selectedEvent}.`;
+
+            // Clear the form fields
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
